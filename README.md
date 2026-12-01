@@ -7,11 +7,12 @@ envia a imagem desse ecrã pela rede e o outro computador mostra-a em ecrã inte
 Arrastas janelas para lá como farias com um monitor ligado por cabo.
 
 ![DexLan](docs/img/dexlan.png)
+![DexLan Receiver](docs/img/dexlanReceiver.png)
 
 ## Requisitos
 
 - **Computador principal:** Linux com GNOME em Wayland (Ubuntu 22.04+, Fedora, Debian 12+...).
-  Em X11 também funciona, em modo experimental.
+  Em X11 também acaba funcionando, em modo experimental porque ainda nao testei na minha maquina, mas em VMs funcionou.
 - **Computador que serve de ecrã:** qualquer Linux com ambiente gráfico.
 - Os dois na mesma rede, ou ligados directamente por um cabo de rede.
 
@@ -43,6 +44,7 @@ Para o receiver abrir sozinho ao ligar o computador:
 mkdir -p ~/.config/autostart
 cp ~/.local/share/applications/dexlan-receiver.desktop ~/.config/autostart/
 ```
+Mas isso tambem podes fazer pelo ambiente grafico nas definicoes.
 
 ## Ligação por cabo
 
@@ -61,24 +63,10 @@ dexlan cable manual 192.168.50.1 255.255.255.0
 dexlan cable auto
 ```
 
-Se o cabo estiver ligado a um router, o DexLan não mexe na rede.
-
 ## Mudar o visual
 
 A interface é HTML, CSS e JavaScript:
 
-```
-dexlan/ui/web/
-├── comum/base.css     cores, fontes e componentes
-├── comum/ponte.js     comunicação com o Python
-├── comum/cabo.js      cartão do cabo de rede
-├── host/              janela principal
-└── receiver/          ecrã de espera do receiver
-```
-
-Podes abrir `host/index.html` ou `receiver/index.html` directamente no browser: aparecem
-dados de exemplo para editares o visual sem correr o programa. Com `DEXLAN_DEV=1`, a
-janela da aplicação permite abrir o inspector (botão direito > Inspecionar).
 
 ## Comandos
 
@@ -102,27 +90,7 @@ dexlan uninstall --purge     # desinstalar tudo
 ./install.sh --uninstall           # remove o programa
 ./install.sh --uninstall --purge   # remove também definições, emparelhamentos e perfil do cabo
 ```
-
-Também está no menu `⋯` da janela. Os pacotes do sistema (GStreamer, GTK) não são removidos.
-
-## Estrutura
-
-```
-dexlan/
-├── ecra/           ecrã virtual (GNOME/Mutter, X11)
-├── ui/             janelas (Python + HTML/CSS/JS)
-├── host.py         ligação, vídeo e reconexão do lado principal
-├── receiver.py     lado do ecrã
-├── cabo.py         ligação por cabo (NetworkManager)
-├── video.py        pipelines GStreamer (H.264)
-├── protocolo.py    mensagens entre os dois lados
-├── seguranca.py    TLS, código de emparelhamento
-├── descoberta.py   descoberta na rede
-├── dependencias.py dependências por distribuição
-└── desinstalar.py
-testes/             python3 -m unittest discover -s testes
-docs/               como funciona
-```
+podes  desinstalar pela interface tambem  no canto superior direito.
 
 ## Estado
 
